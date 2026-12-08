@@ -1,0 +1,28 @@
+# Test scenario: job-level reusable workflow calls pinned to version tags.
+# Used to validate that the scanner/migration tool flags tag-pinned reusable workflows for SHA migration.
+name: Reusable Workflows - Version Tag Pinned
+
+on:
+  workflow_dispatch:
+
+jobs:
+  osv-scanner:
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+
+  osv-scanner-pr:
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner/.github/workflows/osv-scanner-reusable-pr.yml@v2.6.0
+
+  slsa-provenance:
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: "ZGVhZGJlZWYgdGVzdC10ZXN0LWFydGlmYWN0Cg=="

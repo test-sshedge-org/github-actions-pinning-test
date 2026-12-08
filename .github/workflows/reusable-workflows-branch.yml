@@ -1,0 +1,28 @@
+# Test scenario: job-level reusable workflow calls pinned to a branch reference.
+# Used to validate that the scanner/migration tool flags branch-pinned reusable workflows (highest risk) for SHA migration.
+name: Reusable Workflows - Branch Pinned
+
+on:
+  workflow_dispatch:
+
+jobs:
+  osv-scanner:
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner/.github/workflows/osv-scanner-reusable.yml@main
+
+  osv-scanner-pr:
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner/.github/workflows/osv-scanner-reusable-pr.yml@main
+
+  slsa-provenance:
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@main
+    with:
+      base64-subjects: "ZGVhZGJlZWYgdGVzdC10ZXN0LWFydGlmYWN0Cg=="

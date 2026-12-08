@@ -1,0 +1,28 @@
+# Test scenario: job-level reusable workflow calls pinned to a full 40-character commit SHA.
+# Used to validate that the scanner/migration tool recognizes already-SHA-pinned reusable workflows.
+name: Reusable Workflows - SHA Pinned
+
+on:
+  workflow_dispatch:
+
+jobs:
+  osv-scanner:
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner/.github/workflows/osv-scanner-reusable.yml@02f96a40691c2d155fdda799af436e111231e365 # v2.7.1
+
+  osv-scanner-pr:
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner/.github/workflows/osv-scanner-reusable-pr.yml@02f96a40691c2d155fdda799af436e111231e365 # v2.7.1
+
+  slsa-provenance:
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@f7dd8c54c2067bafc12ca7a55595d5ee9b75204a # v2.1.0
+    with:
+      base64-subjects: "ZGVhZGJlZWYgdGVzdC10ZXN0LWFydGlmYWN0Cg=="

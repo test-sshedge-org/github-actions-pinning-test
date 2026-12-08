@@ -1,0 +1,29 @@
+# Test scenario: step-level GitHub Actions pinned to version tags (major and specific).
+# Used to validate that the scanner/migration tool flags tag-pinned actions for SHA migration.
+name: Step Actions - Version Tag Pinned
+
+on:
+  workflow_dispatch:
+
+jobs:
+  version-pinned-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "20"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: version-pinned-output
+          path: README.md
